@@ -1,0 +1,12 @@
+cyber_range:
+  target: dev
+  outputs:
+    dev:
+      type: clickhouse
+      schema: cyber_range
+      host: clickhouse
+      port: 8123
+      user: default
+      password: "{{ env_var('CLICKHOUSE_PASSWORD', 'clickhouse123') }}"
+      secure: false
+      threads: 4

@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_user_events
+    description: Cleaned and typed user event stream from Kafka/ClickHouse raw events.
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+
+      - name: event_type
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - user_registered
+                  - lab_started
+                  - machine_spawned
+                  - vpn_connected
+                  - flag_submitted
+                  - hint_used
+                  - challenge_completed
+                  - writeup_viewed
+
+      - name: user_id
+        tests:
+          - not_null
+
+      - name: team_id
+        tests:
+          - not_null
+
+      - name: difficulty
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - easy
+                  - medium
+                  - hard
+                  - insane
+
+      - name: points
+        tests:
+          - not_null

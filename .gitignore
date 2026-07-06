@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.idea/
+.vscode/
+target/
+dbt_packages/
+logs/
+*.log
+.DS_Store

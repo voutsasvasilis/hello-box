@@ -1,0 +1,4 @@
+kafka-python
+boto3
+clickhouse-connect
+python-dateutil

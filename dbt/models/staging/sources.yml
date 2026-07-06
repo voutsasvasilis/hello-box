@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: cyber_range
+    schema: cyber_range
+    tables:
+      - name: raw_user_events
+        description: Raw cybersecurity product events loaded by the Kafka stream processor.
+        columns:
+          - name: event_id
+            tests:
+              - not_null
+          - name: event_type
+            tests:
+              - not_null
+          - name: user_id
+            tests:
+              - not_null
+          - name: points
+            tests:
+              - not_null

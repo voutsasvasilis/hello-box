@@ -1,0 +1,15 @@
+name: cyber_range_dbt
+version: "1.0.0"
+config-version: 2
+
+profile: cyber_range
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  cyber_range_dbt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

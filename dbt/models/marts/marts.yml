@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: agg_daily_user_activity
+    description: Daily user activity metrics for cyber range engagement analytics.
+    columns:
+      - name: event_date
+        tests:
+          - not_null
+      - name: user_id
+        tests:
+          - not_null
+      - name: team_id
+        tests:
+          - not_null
+      - name: total_events
+        tests:
+          - not_null
+      - name: total_points
+        tests:
+          - not_null
+
+  - name: agg_team_leaderboard
+    description: Team-level leaderboard generated from the cyber event stream.
+    columns:
+      - name: team_id
+        tests:
+          - not_null
+          - unique
+      - name: total_score
+        tests:
+          - not_null
+      - name: active_users
+        tests:
+          - not_null
+      - name: completed_challenges
+        tests:
+          - not_null
